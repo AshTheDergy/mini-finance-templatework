@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mini Finance: every payment made with your debit and travel cards, with search and filters.">
+    <title>Card activity | Mini Finance</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/apexcharts.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-waves" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="mobile-bar">
+        <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span>Mini Finance</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </div>
+    <div class="nav-scrim" id="navScrim"></div>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span>Mini Finance</span></a>
+
+            <nav aria-label="Main">
+                <ul class="side-nav">
+            <li><a href="index.html"><i class="bi bi-house-fill" aria-hidden="true"></i>Overview</a></li>
+            <li><a href="transactions.html" aria-current="page"><i class="bi bi-credit-card-2-front-fill" aria-hidden="true"></i>Card activity</a></li>
+            <li><a href="budget.html"><i class="bi bi-speedometer2" aria-hidden="true"></i>Limits</a></li>
+            <li><a href="exchange.html"><i class="bi bi-currency-exchange" aria-hidden="true"></i>Exchange</a></li>
+            <li><a href="profile.html"><i class="bi bi-person-circle" aria-hidden="true"></i>Profile</a></li>
+            <li><a href="help.html"><i class="bi bi-question-circle" aria-hidden="true"></i>Help</a></li>
+                </ul>
+            </nav>
+
+            <a class="user-chip" href="profile.html">
+                <img src="images/avatar.svg" alt="">
+                <span><strong>Andri Külaots</strong><small>Card holder</small></span>
+            </a>
+        </aside>
+
+        <div class="main">
+            <main class="page" id="main">
+                <header class="topbar reveal" style="--i:0">
+                    <div>
+                        <h1>Card activity</h1>
+                        <p>Every payment with your debit and travel cards. Foreign payments show the original amount.</p>
+                    </div>
+                    <div class="topbar-actions">
+                        <div class="dropdown">
+                            <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications (2 new)">
+                                <i class="bi bi-bell" aria-hidden="true"></i><span class="dot"></span>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end notif">
+                                <h6>Notifications</h6>
+                                <div class="notif-item"><div class="ico in"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></div><div><strong>Refund received</strong><span><b data-eur="39.9" data-decimals="2">€39.90</b> back on your debit card</span></div></div>
+                                <div class="notif-item"><div class="ico out"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></div><div><strong>Eating out is over its limit</strong><span>You are <b data-eur="14" data-decimals="0">€14</b> over the December limit</span></div></div>
+                                <div class="notif-item"><div class="ico"><i class="bi bi-airplane" aria-hidden="true"></i></div><div><strong>Travel card used abroad</strong><span>S$88.00 in Singapore, no unusual activity</span></div></div>
+                            </div>
+                        </div>
+                        <a class="avatar-link" href="profile.html" aria-label="Your profile"><img src="images/avatar.svg" alt="Andri Külaots"></a>
+                    </div>
+                </header>
+
+                <section class="block reveal" style="--i:1">
+                    <div class="toolbar">
+                        <div class="seg" role="group" aria-label="Filter by type">
+                            <button type="button" data-filter="all" aria-pressed="true">All</button>
+                            <button type="button" data-filter="income" aria-pressed="false">Income</button>
+                            <button type="button" data-filter="expense" aria-pressed="false">Expenses</button>
+                        </div>
+                        <div class="seg" role="group" aria-label="Filter by card">
+                            <button type="button" data-card="all" aria-pressed="true">All cards</button>
+                            <button type="button" data-card="d" aria-pressed="false">Debit &bull;&bull;4821</button>
+                            <button type="button" data-card="t" aria-pressed="false">Travel &bull;&bull;7730</button>
+                        </div>
+                        <div class="search-wrap">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input class="field" id="txSearch" type="search" placeholder="Search by shop, category or card" aria-label="Search card payments">
+                        </div>
+                    </div>
+
+                    <div id="txBox"></div>
+                    <p class="empty" id="txEmpty">No payments match. Try another word or switch the filters to All.</p>
+
+                    <div class="tx-summary" aria-live="polite">
+                        <span>Showing <b id="txCount">17</b> payments</span>
+                        <span>Money in <b id="txIncome" data-eur="0">€0.00</b></span>
+                        <span>Money out <b id="txSpent" data-eur="0">€0.00</b></span>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="site-footer">
+                <p class="mb-0">&copy; 2026 Mini Finance. All rights reserved.</p>
+                <nav aria-label="Footer">
+            <a href="index.html">Overview</a>
+            <a href="transactions.html">Card activity</a>
+            <a href="budget.html">Limits</a>
+            <a href="exchange.html">Exchange</a>
+            <a href="profile.html">Profile</a>
+            <a href="help.html">Help</a>
+                </nav>
+            </footer>
+        </div>
+    </div>
+
+    <script src="scripts/bootstrap.bundle.min.js"></script>
+    <script src="scripts/rates.js"></script>
+    <script src="scripts/settings.js"></script>
+    <script src="scripts/data.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/transactions.js"></script>
+</body>
+</html>

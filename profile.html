@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mini Finance: your details, card and security settings, display settings and connected accounts.">
+    <title>Profile | Mini Finance</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/apexcharts.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-waves" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="mobile-bar">
+        <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span>Mini Finance</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </div>
+    <div class="nav-scrim" id="navScrim"></div>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span>Mini Finance</span></a>
+
+            <nav aria-label="Main">
+                <ul class="side-nav">
+            <li><a href="index.html"><i class="bi bi-house-fill" aria-hidden="true"></i>Overview</a></li>
+            <li><a href="transactions.html"><i class="bi bi-credit-card-2-front-fill" aria-hidden="true"></i>Card activity</a></li>
+            <li><a href="budget.html"><i class="bi bi-speedometer2" aria-hidden="true"></i>Limits</a></li>
+            <li><a href="exchange.html"><i class="bi bi-currency-exchange" aria-hidden="true"></i>Exchange</a></li>
+            <li><a href="profile.html" aria-current="page"><i class="bi bi-person-circle" aria-hidden="true"></i>Profile</a></li>
+            <li><a href="help.html"><i class="bi bi-question-circle" aria-hidden="true"></i>Help</a></li>
+                </ul>
+            </nav>
+
+            <a class="user-chip" href="profile.html">
+                <img src="images/avatar.svg" alt="">
+                <span><strong>Andri Külaots</strong><small>Card holder</small></span>
+            </a>
+        </aside>
+
+        <div class="main">
+            <main class="page" id="main">
+                <header class="topbar reveal" style="--i:0">
+                    <div>
+                        <h1>Profile</h1>
+                        <p>Your details, card settings, display and connected accounts.</p>
+                    </div>
+                    <div class="topbar-actions">
+                        <div class="dropdown">
+                            <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications (2 new)">
+                                <i class="bi bi-bell" aria-hidden="true"></i><span class="dot"></span>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end notif">
+                                <h6>Notifications</h6>
+                                <div class="notif-item"><div class="ico in"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></div><div><strong>Refund received</strong><span><b data-eur="39.9" data-decimals="2">€39.90</b> back on your debit card</span></div></div>
+                                <div class="notif-item"><div class="ico out"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></div><div><strong>Eating out is over its limit</strong><span>You are <b data-eur="14" data-decimals="0">€14</b> over the December limit</span></div></div>
+                                <div class="notif-item"><div class="ico"><i class="bi bi-airplane" aria-hidden="true"></i></div><div><strong>Travel card used abroad</strong><span>S$88.00 in Singapore, no unusual activity</span></div></div>
+                            </div>
+                        </div>
+                        <a class="avatar-link" href="profile.html" aria-label="Your profile"><img src="images/avatar.svg" alt="Andri Kylaots"></a>
+                    </div>
+                </header>
+
+                <div class="reveal" style="--i:1">
+                    <div class="banner" role="img" aria-label="Illustration of sea waves under an amber sun"></div>
+                    <div class="profile">
+                        <img src="images/avatar.svg" alt="Andri Kylaots">
+                        <div>
+                            <h2>Andri Külaots</h2>
+                            <p>Card holder &ndash; member since March 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs reveal" style="--i:2" role="tablist" aria-label="Profile sections">
+                    <button class="tab" role="tab" type="button" id="tab-account" aria-controls="panel-account" aria-selected="true"><i class="bi bi-person" aria-hidden="true"></i>Account</button>
+                    <button class="tab" role="tab" type="button" id="tab-cards" aria-controls="panel-cards" aria-selected="false"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i>Cards and security</button>
+                    <button class="tab" role="tab" type="button" id="tab-display" aria-controls="panel-display" aria-selected="false"><i class="bi bi-palette" aria-hidden="true"></i>Display</button>
+                    <button class="tab" role="tab" type="button" id="tab-notify" aria-controls="panel-notify" aria-selected="false"><i class="bi bi-bell" aria-hidden="true"></i>Notifications</button>
+                    <button class="tab" role="tab" type="button" id="tab-connected" aria-controls="panel-connected" aria-selected="false"><i class="bi bi-link-45deg" aria-hidden="true"></i>Connected accounts</button>
+                </div>
+                <p class="saved-msg setting-note" id="settingNote" role="status" aria-live="polite"></p>
+
+                <section class="block panel reveal" style="--i:3" role="tabpanel" id="panel-account" aria-labelledby="tab-account">
+                    <div class="block-head"><h2>Personal details</h2><button class="btn-pill ghost sm" id="editBtn" type="button"><i class="bi bi-pencil" aria-hidden="true"></i>Edit profile</button></div>
+                    <form id="profileForm" class="is-viewing" novalidate>
+                        <div class="row g-3">
+                            <div class="col-sm-6"><label class="form-label-sm" for="pFirst">First name</label><input class="field" id="pFirst" readonly type="text" value="Andri" autocomplete="given-name"></div>
+                            <div class="col-sm-6"><label class="form-label-sm" for="pLast">Last name</label><input class="field" id="pLast" readonly type="text" value="Kylaots" autocomplete="family-name"></div>
+                            <div class="col-sm-6"><label class="form-label-sm" for="pEmail">Email</label><input class="field" id="pEmail" readonly type="email" value="andri@minifinance.example" autocomplete="email"></div>
+                            <div class="col-sm-6"><label class="form-label-sm" for="pPhone">Phone</label><input class="field" id="pPhone" readonly type="tel" value="+372 5555 0123" autocomplete="tel"></div>
+                        </div>
+                        <div id="editActions" hidden>
+                            <div class="d-flex align-items-center gap-3 mt-4 flex-wrap">
+                                <button class="btn-pill" type="submit">Save changes</button>
+                                <button class="btn-pill ghost" type="button" id="cancelBtn">Cancel</button>
+                            </div>
+                        </div>
+                        <p class="saved-msg mt-3 mb-0" id="savedMsg" role="status"></p>
+                    </form>
+                </section>
+
+                <section class="block panel" role="tabpanel" id="panel-cards" aria-labelledby="tab-cards">
+                    <div class="block-head"><h2>Cards and security</h2><span class="sub">Debit card &bull;&bull;4821</span></div>
+                            <div class="pref">
+                                <div><strong>Freeze card</strong><span>Pause the card. The Overview shows it as frozen</span></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s-frozen" data-setting="frozen" aria-label="Freeze card"></div>
+                            </div>
+                            <div class="pref">
+                                <div><strong>Online payments</strong><span>Allow payments in web shops</span></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s-online" data-setting="online" aria-label="Online payments"></div>
+                            </div>
+                            <div class="pref">
+                                <div><strong>Payments abroad</strong><span>Allow payments outside the euro area</span></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s-abroad" data-setting="abroad" aria-label="Payments abroad"></div>
+                            </div>
+                            <div class="pref">
+                                <div><strong><label for="s-limit">Monthly card limit (in euros)</label></strong><span>Used on the Overview and Limits pages</span></div>
+                                <input class="field select-sm" id="s-limit" type="number" min="100" step="50" data-setting="limit">
+                            </div>
+                            <div class="pref">
+                                <div><strong><label for="s-alertAt">Alert me at</label></strong><span>Warn when this share of the limit is used</span></div>
+                                <select class="field select-sm" id="s-alertAt" data-setting="alertAt"><option value="70">70 %</option><option value="80">80 %</option><option value="90">90 %</option></select>
+                            </div>
+                            <div class="pref">
+                                <div><strong>Large payment alert</strong><span>Mark payments of €100 or more</span></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s-largeAlert" data-setting="largeAlert" aria-label="Large payment alert"></div>
+                            </div>
+                </section>
+
+                <section class="block panel" role="tabpanel" id="panel-display" aria-labelledby="tab-display">
+                    <div class="block-head"><h2>Display</h2></div>
+                            <div class="pref">
+                                <div><strong><label for="s-currency">Display currency</label></strong><span>All amounts are shown in this currency, using the rates on the Exchange page</span></div>
+                                <select class="field select-sm" id="s-currency" data-setting="currency"><option value="EUR">EUR – Euro</option><option value="USD">USD – US Dollar</option><option value="GBP">GBP – British Pound</option><option value="AUD">AUD – Australian Dollar</option><option value="SGD">SGD – Singapore Dollar</option></select>
+                            </div>
+                            <div class="pref">
+                                <div><strong>High contrast</strong><span>Stronger text, borders and no background pattern</span></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s-contrast" data-setting="contrast" aria-label="High contrast"></div>
+                            </div>
+                            <div class="pref">
+                                <div><strong><label for="s-motion">Animations</label></strong><span>Reduced removes the movement and the page fade</span></div>
+                                <select class="field select-sm" id="s-motion" data-setting="motion"><option value="full">Full</option><option value="reduced">Reduced</option></select>
+                            </div>
+                            <div class="pref">
+                                <div><strong><label for="s-view">Payment list</label></strong><span>How card payments look</span></div>
+                                <select class="field select-sm" id="s-view" data-setting="view"><option value="cards">Cards</option><option value="compact">Compact</option></select>
+                            </div>
+                </section>
+
+                <section class="block panel" role="tabpanel" id="panel-notify" aria-labelledby="tab-notify">
+                    <div class="block-head"><h2>Notifications</h2></div>
+                            <div class="pref">
+                                <div><strong>Payment alerts</strong><span>Notify me when a card is used</span></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s-payAlerts" data-setting="payAlerts" aria-label="Payment alerts"></div>
+                            </div>
+                            <div class="pref">
+                                <div><strong>Limit warnings</strong><span>Tell me when a limit is close</span></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s-limitWarnings" data-setting="limitWarnings" aria-label="Limit warnings"></div>
+                            </div>
+                            <div class="pref">
+                                <div><strong>Weekly summary</strong><span>A short email every Monday</span></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="s-weekly" data-setting="weekly" aria-label="Weekly summary"></div>
+                            </div>
+                </section>
+
+                <section class="block panel" role="tabpanel" id="panel-connected" aria-labelledby="tab-connected">
+                    <div class="block-head"><h2>Connected accounts</h2></div>
+                    <div class="connected">
+                        <div class="ico"><i class="bi bi-linkedin" aria-hidden="true"></i></div>
+                        <div class="grow"><strong>LinkedIn</strong><span>andri-kylaots</span></div>
+                        <a class="btn-pill ghost sm" href="https://www.linkedin.com/in/andri-kylaots-79a444368/" target="_blank" rel="noopener noreferrer" aria-label="View LinkedIn profile (opens in a new tab)">View profile</a>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="site-footer">
+                <p class="mb-0">&copy; 2026 Mini Finance. All rights reserved.</p>
+                <nav aria-label="Footer">
+            <a href="index.html">Overview</a>
+            <a href="transactions.html">Card activity</a>
+            <a href="budget.html">Limits</a>
+            <a href="exchange.html">Exchange</a>
+            <a href="profile.html">Profile</a>
+            <a href="help.html">Help</a>
+                </nav>
+            </footer>
+        </div>
+    </div>
+
+    <script src="scripts/bootstrap.bundle.min.js"></script>
+    <script src="scripts/rates.js"></script>
+    <script src="scripts/settings.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/profile.js"></script>
+</body>
+</html>

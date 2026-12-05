@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mini Finance: monthly card limit, spending limits per category and a savings goal planner.">
+    <title>Limits and goals | Mini Finance</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/apexcharts.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-waves" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="mobile-bar">
+        <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span>Mini Finance</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </div>
+    <div class="nav-scrim" id="navScrim"></div>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span>Mini Finance</span></a>
+
+            <nav aria-label="Main">
+                <ul class="side-nav">
+            <li><a href="index.html"><i class="bi bi-house-fill" aria-hidden="true"></i>Overview</a></li>
+            <li><a href="transactions.html"><i class="bi bi-credit-card-2-front-fill" aria-hidden="true"></i>Card activity</a></li>
+            <li><a href="budget.html" aria-current="page"><i class="bi bi-speedometer2" aria-hidden="true"></i>Limits</a></li>
+            <li><a href="exchange.html"><i class="bi bi-currency-exchange" aria-hidden="true"></i>Exchange</a></li>
+            <li><a href="profile.html"><i class="bi bi-person-circle" aria-hidden="true"></i>Profile</a></li>
+            <li><a href="help.html"><i class="bi bi-question-circle" aria-hidden="true"></i>Help</a></li>
+                </ul>
+            </nav>
+
+            <a class="user-chip" href="profile.html">
+                <img src="images/avatar.svg" alt="">
+                <span><strong>Andri Külaots</strong><small>Card holder</small></span>
+            </a>
+        </aside>
+
+        <div class="main">
+            <main class="page" id="main">
+                <header class="topbar reveal" style="--i:0">
+                    <div>
+                        <h1>Limits and goals</h1>
+                        <p>See how close your card spending is to each limit, and plan your savings goals.</p>
+                    </div>
+                    <div class="topbar-actions">
+                        <div class="dropdown">
+                            <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications (2 new)">
+                                <i class="bi bi-bell" aria-hidden="true"></i><span class="dot"></span>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end notif">
+                                <h6>Notifications</h6>
+                                <div class="notif-item"><div class="ico in"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></div><div><strong>Refund received</strong><span><b data-eur="39.9" data-decimals="2">€39.90</b> back on your debit card</span></div></div>
+                                <div class="notif-item"><div class="ico out"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></div><div><strong>Eating out is over its limit</strong><span>You are <b data-eur="14" data-decimals="0">€14</b> over the December limit</span></div></div>
+                                <div class="notif-item"><div class="ico"><i class="bi bi-airplane" aria-hidden="true"></i></div><div><strong>Travel card used abroad</strong><span>S$88.00 in Singapore, no unusual activity</span></div></div>
+                            </div>
+                        </div>
+                        <a class="avatar-link" href="profile.html" aria-label="Your profile"><img src="images/avatar.svg" alt="Andri Kylaots"></a>
+                    </div>
+                </header>
+
+                <div class="stat-strip reveal" style="--i:1">
+                    <div class="stat"><small>Monthly card limit</small><b data-eur="1500" data-decimals="0" id="bLimit">€1,500</b></div>
+                    <div class="stat"><small>Spent, last 30 days</small><b data-eur="1082" data-decimals="0">€1,082</b></div>
+                    <div class="stat"><small>Left on limit</small><b data-eur="418" data-decimals="0" id="bLeft">€418</b></div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-7">
+                        <section class="block reveal" style="--i:2">
+                            <div class="block-head"><h2>Category limits</h2><span class="sub">Amber means close to the limit</span></div>
+                            <div class="budget-row">
+                                <div class="top"><div><i class="bi bi-basket me-2" aria-hidden="true"></i>Groceries</div><span><b data-eur="286" data-decimals="0">€286</b> of <b data-eur="300" data-decimals="0">€300</b></span></div>
+                                <div class="bar warn" role="progressbar" aria-label="Groceries" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"><span style="--v:95%; --i:0"></span></div>
+                                <p class="note"><b data-eur="14" data-decimals="0">€14</b> left</p>
+                            </div>
+                            <div class="budget-row">
+                                <div class="top"><div><i class="bi bi-cup-hot me-2" aria-hidden="true"></i>Eating out</div><span><b data-eur="164" data-decimals="0">€164</b> of <b data-eur="150" data-decimals="0">€150</b></span></div>
+                                <div class="bar over" role="progressbar" aria-label="Eating out" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span style="--v:100%; --i:1"></span></div>
+                                <p class="note bad"><b data-eur="14" data-decimals="0">€14</b> over limit</p>
+                            </div>
+                            <div class="budget-row">
+                                <div class="top"><div><i class="bi bi-train-front me-2" aria-hidden="true"></i>Transport</div><span><b data-eur="92" data-decimals="0">€92</b> of <b data-eur="120" data-decimals="0">€120</b></span></div>
+                                <div class="bar " role="progressbar" aria-label="Transport" aria-valuenow="77" aria-valuemin="0" aria-valuemax="100"><span style="--v:77%; --i:2"></span></div>
+                                <p class="note"><b data-eur="28" data-decimals="0">€28</b> left</p>
+                            </div>
+                            <div class="budget-row">
+                                <div class="top"><div><i class="bi bi-controller me-2" aria-hidden="true"></i>Fun</div><span><b data-eur="118" data-decimals="0">€118</b> of <b data-eur="150" data-decimals="0">€150</b></span></div>
+                                <div class="bar " role="progressbar" aria-label="Fun" aria-valuenow="79" aria-valuemin="0" aria-valuemax="100"><span style="--v:79%; --i:3"></span></div>
+                                <p class="note"><b data-eur="32" data-decimals="0">€32</b> left</p>
+                            </div>
+                            <div class="budget-row">
+                                <div class="top"><div><i class="bi bi-phone me-2" aria-hidden="true"></i>Subscriptions</div><span><b data-eur="73" data-decimals="0">€73</b> of <b data-eur="80" data-decimals="0">€80</b></span></div>
+                                <div class="bar warn" role="progressbar" aria-label="Subscriptions" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><span style="--v:91%; --i:4"></span></div>
+                                <p class="note"><b data-eur="7" data-decimals="0">€7</b> left</p>
+                            </div>
+                            <div class="budget-row">
+                                <div class="top"><div><i class="bi bi-bag me-2" aria-hidden="true"></i>Shopping</div><span><b data-eur="142" data-decimals="0">€142</b> of <b data-eur="200" data-decimals="0">€200</b></span></div>
+                                <div class="bar " role="progressbar" aria-label="Shopping" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100"><span style="--v:71%; --i:5"></span></div>
+                                <p class="note"><b data-eur="58" data-decimals="0">€58</b> left</p>
+                            </div>
+                            <div class="budget-row">
+                                <div class="top"><div><i class="bi bi-airplane me-2" aria-hidden="true"></i>Travel</div><span><b data-eur="207" data-decimals="0">€207</b> of <b data-eur="250" data-decimals="0">€250</b></span></div>
+                                <div class="bar " role="progressbar" aria-label="Travel" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100"><span style="--v:83%; --i:6"></span></div>
+                                <p class="note"><b data-eur="43" data-decimals="0">€43</b> left</p>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <section class="block reveal" style="--i:3">
+                            <div class="block-head"><h2>Goal planner</h2></div>
+                            <div class="mb-3"><label class="form-label-sm" for="goalTotal">Goal amount (in euros)</label><input class="field" id="goalTotal" type="number" min="0" step="10" value="1200"></div>
+                            <div class="mb-3"><label class="form-label-sm" for="goalSaved">Saved so far (in euros)</label><input class="field" id="goalSaved" type="number" min="0" step="10" value="840"></div>
+                            <div><label class="form-label-sm" for="goalMonthly">Saving per month (in euros)</label><input class="field" id="goalMonthly" type="number" min="0" step="10" value="120"></div>
+                            <p class="planner-result" id="plannerResult" aria-live="polite"></p>
+                        </section>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="block reveal" style="--i:5">
+                            <div class="goal">
+                                <div class="ring" style="--to:70; --i:0" role="img" aria-label="70 percent saved"><b>70%</b></div>
+                                <div><h3>New laptop</h3><p><b data-eur="840" data-decimals="0">€840</b> saved of <span data-eur="1200" data-decimals="0">€1,200</span></p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="block reveal" style="--i:6">
+                            <div class="goal">
+                                <div class="ring" style="--to:35; --i:1" role="img" aria-label="35 percent saved"><b>35%</b></div>
+                                <div><h3>Summer trip</h3><p><b data-eur="315" data-decimals="0">€315</b> saved of <span data-eur="900" data-decimals="0">€900</span></p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="block reveal" style="--i:7">
+                            <div class="goal">
+                                <div class="ring" style="--to:75; --i:2" role="img" aria-label="75 percent saved"><b>75%</b></div>
+                                <div><h3>Emergency fund</h3><p><b data-eur="2250" data-decimals="0">€2,250</b> saved of <span data-eur="3000" data-decimals="0">€3,000</span></p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="site-footer">
+                <p class="mb-0">&copy; 2026 Mini Finance. All rights reserved.</p>
+                <nav aria-label="Footer">
+            <a href="index.html">Overview</a>
+            <a href="transactions.html">Card activity</a>
+            <a href="budget.html">Limits</a>
+            <a href="exchange.html">Exchange</a>
+            <a href="profile.html">Profile</a>
+            <a href="help.html">Help</a>
+                </nav>
+            </footer>
+        </div>
+    </div>
+
+    <script src="scripts/bootstrap.bundle.min.js"></script>
+    <script src="scripts/rates.js"></script>
+    <script src="scripts/settings.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/budget.js"></script>
+</body>
+</html>

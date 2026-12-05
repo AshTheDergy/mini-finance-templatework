@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mini Finance: quick answers about card activity, limits, exchange rates and your profile.">
+    <title>Help | Mini Finance</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/apexcharts.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-waves" aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="mobile-bar">
+        <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span>Mini Finance</span></a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </div>
+    <div class="nav-scrim" id="navScrim"></div>
+
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <a class="brand" href="index.html"><img src="images/logo.svg" alt=""><span>Mini Finance</span></a>
+
+            <nav aria-label="Main">
+                <ul class="side-nav">
+            <li><a href="index.html"><i class="bi bi-house-fill" aria-hidden="true"></i>Overview</a></li>
+            <li><a href="transactions.html"><i class="bi bi-credit-card-2-front-fill" aria-hidden="true"></i>Card activity</a></li>
+            <li><a href="budget.html"><i class="bi bi-speedometer2" aria-hidden="true"></i>Limits</a></li>
+            <li><a href="exchange.html"><i class="bi bi-currency-exchange" aria-hidden="true"></i>Exchange</a></li>
+            <li><a href="profile.html"><i class="bi bi-person-circle" aria-hidden="true"></i>Profile</a></li>
+            <li><a href="help.html" aria-current="page"><i class="bi bi-question-circle" aria-hidden="true"></i>Help</a></li>
+                </ul>
+            </nav>
+
+            <a class="user-chip" href="profile.html">
+                <img src="images/avatar.svg" alt="">
+                <span><strong>Andri Külaots</strong><small>Card holder</small></span>
+            </a>
+        </aside>
+
+        <div class="main">
+            <main class="page" id="main">
+                <header class="topbar reveal" style="--i:0">
+                    <div>
+                        <h1>Help</h1>
+                        <p>Quick answers about tracking your card usage.</p>
+                    </div>
+                    <div class="topbar-actions">
+                        <div class="dropdown">
+                            <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications (2 new)">
+                                <i class="bi bi-bell" aria-hidden="true"></i><span class="dot"></span>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end notif">
+                                <h6>Notifications</h6>
+                                <div class="notif-item"><div class="ico in"><i class="bi bi-arrow-down-left" aria-hidden="true"></i></div><div><strong>Refund received</strong><span><b data-eur="39.9" data-decimals="2">€39.90</b> back on your debit card</span></div></div>
+                                <div class="notif-item"><div class="ico out"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></div><div><strong>Eating out is over its limit</strong><span>You are <b data-eur="14" data-decimals="0">€14</b> over the December limit</span></div></div>
+                                <div class="notif-item"><div class="ico"><i class="bi bi-airplane" aria-hidden="true"></i></div><div><strong>Travel card used abroad</strong><span>S$88.00 in Singapore, no unusual activity</span></div></div>
+                            </div>
+                        </div>
+                        <a class="avatar-link" href="profile.html" aria-label="Your profile"><img src="images/avatar.svg" alt="Andri Kylaots"></a>
+                    </div>
+                </header>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="accordion reveal" style="--i:1" id="faq">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq0" aria-expanded="true" aria-controls="faq0">How do I find a card payment?</button></h3>
+                                <div id="faq0" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Open Card activity and use the All, Income and Expenses buttons, pick one of your cards, or type a shop or category into the search box. The totals under the list update as you search.</div></div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">How do I see what a foreign payment cost?</button></h3>
+                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Payments in another currency show the original amount and its value in your display currency. The Exchange page lists all payments made abroad with their total and has a converter for everything else.</div></div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">How do I set a spending limit?</button></h3>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Open Profile, then Cards and security. Enter your monthly card limit and choose when you want to be warned. The Overview and Limits pages follow it straight away.</div></div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">How do I change the display currency or contrast?</button></h3>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Use the currency menu at the top of any page, or open Profile and choose Display. You can also turn on High contrast, reduce the animations and switch the payment list to Compact.</div></div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">How do I update my details?</button></h3>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Open Profile from the menu or by selecting your picture at the top of any page. Select Edit profile, change your name, email or phone number and select Save changes.</div></div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">What if I lose my card?</button></h3>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Open Profile, then Cards and security, and switch on Freeze card. Then email support so that we can replace it.</div></div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">How do I contact support?</button></h3>
+                                <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Email support@minifinance.example. Our team replies within one working day, Monday to Friday, 9:00 to 17:00.</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <section class="block cta-block reveal" style="--i:2">
+                            <i class="bi bi-headset support-icon" aria-hidden="true"></i>
+                            <h2>Need more help?</h2>
+                            <p>Our support team is available Monday to Friday, 9:00 to 17:00.</p>
+                            <a class="btn-pill" href="mailto:support@minifinance.example"><i class="bi bi-envelope" aria-hidden="true"></i>Email support</a>
+                        </section>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="site-footer">
+                <p class="mb-0">&copy; 2026 Mini Finance. All rights reserved.</p>
+                <nav aria-label="Footer">
+            <a href="index.html">Overview</a>
+            <a href="transactions.html">Card activity</a>
+            <a href="budget.html">Limits</a>
+            <a href="exchange.html">Exchange</a>
+            <a href="profile.html">Profile</a>
+            <a href="help.html">Help</a>
+                </nav>
+            </footer>
+        </div>
+    </div>
+
+    <script src="scripts/bootstrap.bundle.min.js"></script>
+    <script src="scripts/rates.js"></script>
+    <script src="scripts/settings.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
